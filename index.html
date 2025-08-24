@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Agent POC</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="p-3">
+                    <h5 class="mb-3">LLM Agent POC</h5>
+                    
+                    <!-- Model Selection -->
+                    <div class="mb-3">
+                        <label for="modelSelect" class="form-label">LLM Provider</label>
+                        <select class="form-select" id="modelSelect">
+                            <option value="openai">OpenAI GPT-4</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                            <option value="local">Local Model</option>
+                        </select>
+                    </div>
+                    
+                    <!-- API Key Input -->
+                    <div class="mb-3">
+                        <label for="apiKey" class="form-label">API Key</label>
+                        <input type="password" class="form-control" id="apiKey" placeholder="Enter API key">
+                        <div class="form-text">Required for external providers</div>
+                    </div>
+                    
+                    <!-- Tools Status -->
+                    <div class="mb-3">
+                        <h6>Available Tools</h6>
+                        <div class="tool-status">
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-search me-2"></i>
+                                <small>Google Search</small>
+                                <span class="badge bg-success ms-auto" id="searchStatus">Ready</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-cogs me-2"></i>
+                                <small>AI Pipe</small>
+                                <span class="badge bg-success ms-auto" id="pipeStatus">Ready</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-code me-2"></i>
+                                <small>Code Execution</small>
+                                <span class="badge bg-success ms-auto" id="codeStatus">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Clear Chat -->
+                    <button class="btn btn-outline-danger btn-sm w-100" id="clearChat">
+                        <i class="fas fa-trash me-2"></i>Clear Chat
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Chat Area -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <!-- Alert Area -->
+                <div id="alertArea" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;"></div>
+                
+                <!-- Chat Messages -->
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="message system-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot me-2"></i>
+                                <strong>LLM Agent ready!</strong> I can help you with various tasks using web search, AI workflows, and code execution.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <div class="input-group">
+                            <textarea class="form-control" id="userInput" placeholder="Type your message here..." rows="3"></textarea>
+                            <button class="btn btn-primary" id="sendButton" type="button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-help">
+                            <small class="text-muted">Press Ctrl+Enter to send</small>
+                            <span class="badge bg-secondary ms-2" id="agentStatus">Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/ui.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/agent.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
