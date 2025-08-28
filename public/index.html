@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Agent POC</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar for Configuration -->
+            <div class="col-md-3 bg-light p-3">
+                <h4>Agent Configuration</h4>
+                
+                <!-- Server Status -->
+                <div class="mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="status-indicator me-2" id="serverStatus"></div>
+                        <small class="text-muted" id="serverStatusText">Checking server...</small>
+                    </div>
+                </div>
+
+                <!-- Model Provider Selection -->
+                <div class="mb-3">
+                    <label for="providerSelect" class="form-label">LLM Provider</label>
+                    <select class="form-select" id="providerSelect" disabled>
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
+
+                <!-- Model Selection -->
+                <div class="mb-3">
+                    <label for="modelSelect" class="form-label">Model</label>
+                    <select class="form-select" id="modelSelect" disabled>
+                        <option value="">Select provider first</option>
+                    </select>
+                </div>
+
+                <!-- Available Tools -->
+                <div class="mb-3">
+                    <label class="form-label">Available Tools</label>
+                    <div id="toolsList">
+                        <div class="text-muted">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Configuration Note -->
+                <div class="alert alert-info">
+                    <h6>🔒 Secure Configuration</h6>
+                    <p class="small mb-0">API keys are stored securely on the server. No sensitive information is exposed to the browser.</p>
+                </div>
+
+                <button class="btn btn-outline-secondary btn-sm w-100 mb-2" id="clearChatBtn">Clear Chat</button>
+                <button class="btn btn-outline-info btn-sm w-100" id="refreshConfigBtn">Refresh Config</button>
+            </div>
+
+            <!-- Main Chat Interface -->
+            <div class="col-md-9">
+                <div class="d-flex flex-column h-100">
+                    <div class="bg-primary text-white p-3 mb-3">
+                        <h2>🤖 LLM Agent POC</h2>
+                        <p class="mb-0">Multi-tool reasoning agent with search, AI workflows, and code execution</p>
+                    </div>
+
+                    <!-- Alert Container -->
+                    <div id="alertContainer"></div>
+
+                    <!-- Chat Messages -->
+                    <div class="flex-grow-1 bg-white border rounded p-3 mb-3" id="chatContainer" style="height: 500px; overflow-y: auto;">
+                        <div class="text-muted text-center">
+                            <div class="mb-3">
+                                <h5>🚀 Welcome to the LLM Agent POC!</h5>
+                                <p>This agent can help you with various tasks using multiple tools:</p>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <h6>🔍 Web Search</h6>
+                                            <p class="small">Search Google for current information</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <h6>💻 Code Execution</h6>
+                                            <p class="small">Run JavaScript code safely</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <h6>🔧 AI Workflows</h6>
+                                            <p class="small">Execute complex data pipelines</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <p class="small"><strong>Try asking:</strong> "Search for latest AI news and summarize the top 3 articles"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="userInput" placeholder="Ask me anything... I can search, run code, and more!" disabled>
+                        <button class="btn btn-primary" type="button" id="sendButton" disabled>
+                            <span class="spinner-border spinner-border-sm d-none me-2" id="sendSpinner"></span>
+                            Send
+                        </button>
+                    </div>
+
+                    <!-- Example Queries -->
+                    <div class="mt-2">
+                        <div class="d-flex flex-wrap gap-1">
+                            <button class="btn btn-outline-secondary btn-sm example-query">Search for Python trends</button>
+                            <button class="btn btn-outline-secondary btn-sm example-query">Calculate compound interest</button>
+                            <button class="btn btn-outline-secondary btn-sm example-query">Find top GitHub repos</button>
+                            <button class="btn btn-outline-secondary btn-sm example-query">Generate a chart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application JS -->
+    <script src="js/ui.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/agent.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
