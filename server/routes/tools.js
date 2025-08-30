@@ -2,8 +2,17 @@
 const express = require('express');
 const axios = require('axios');
 const { body, validationResult } = require('express-validator');
-const { VM } = require('vm2');
 const { config } = require('../config/config');
+
+// Try to import vm2, fall back to built-in vm if not available
+let VM;
+try {
+    const vm2 = require('vm2');
+    VM = vm2.VM;
+} catch (error) {
+    console.warn('vm2 not available, using built-in vm module (less secure)');
+    VM = null;
+}
 
 const router = express.Router();
 
@@ -166,49 +175,73 @@ async function executeJavaScript(args) {
             _errors: errors
         };
 
-        // Use VM2 for secure execution
-        try {
-            const { VM } = require('vm2');
-            const vm = new VM({
-                timeout: 5000,
-                sandbox: sandbox,
-                allowAsync: false
-            });
+        // Use VM2 for secure execution if available
+        if (VM) {
+            try {
+                const vm = new VM({
+                    timeout: 5000,
+                    sandbox: sandbox,
+                    allowAsync: false
+                });
 
-            const result = vm.run(code);
-            
-            return {
-                code: code,
-                result: result,
-                output: outputs,
-                errors: errors,
-                success: errors.length === 0
-            };
-            
-        } catch (vmError) {
+                const result = vm.run(code);
+                
+                return {
+                    code: code,
+                    result: result,
+                    output: outputs,
+                    errors: errors,
+                    success: errors.length === 0
+                };
+                
+            } catch (vmError) {
+                errors.push(vmError.message);
+                return {
+                    code: code,
+                    result: null,
+                    output: outputs,
+                    errors: errors,
+                    success: false
+                };
+            }
+        } else {
             // Fallback to Function constructor (less secure but available)
-            console.warn('VM2 not available, falling back to Function constructor');
+            console.warn('Using fallback execution method - reduced security');
             
-            const func = new Function('sandbox', `
-                with (sandbox) {
-                    try {
-                        ${code}
-                    } catch (e) {
-                        _errors.push(e.message);
-                        throw e;
+            try {
+                const func = new Function('sandbox', `
+                    with (sandbox) {
+                        try {
+                            return (function() {
+                                ${code}
+                            })();
+                        } catch (e) {
+                            _errors.push(e.message);
+                            throw e;
+                        }
                     }
-                }
-            `);
+                `);
 
-            const result = func(sandbox);
-            
-            return {
-                code: code,
-                result: result,
-                output: outputs,
-                errors: errors,
-                success: errors.length === 0
-            };
+                const result = func(sandbox);
+                
+                return {
+                    code: code,
+                    result: result,
+                    output: outputs,
+                    errors: errors,
+                    success: errors.length === 0
+                };
+                
+            } catch (error) {
+                errors.push(error.message);
+                return {
+                    code: code,
+                    result: null,
+                    output: outputs,
+                    errors: errors,
+                    success: false
+                };
+            }
         }
 
     } catch (error) {
